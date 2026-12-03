@@ -1,0 +1,69 @@
+﻿Name,Type,Data Type,Address
+At 1,Input,Bool,Coil 0
+At 2,Input,Bool,Coil 1
+At 3,Input,Bool,Coil 2
+At elevator,Input,Bool,Coil 3
+At entry,Input,Bool,Coil 4
+At exit,Input,Bool,Coil 5
+At 0 (low),Input,Bool,Coil 6
+At 0 (high),Input,Bool,Coil 7
+At 1 (low),Input,Bool,Coil 8
+At 1 (high),Input,Bool,Coil 9
+At 2 (low),Input,Bool,Coil 10
+At 2 (high),Input,Bool,Coil 11
+At 3 (low),Input,Bool,Coil 12
+At 3 (high),Input,Bool,Coil 13
+Start,Input,Bool,Coil 14
+Reset,Input,Bool,Coil 15
+Stop,Input,Bool,Coil 16
+Emergency stop,Input,Bool,Coil 17
+Auto,Input,Bool,Coil 18
+FACTORY I/O (Running),Input,Bool,Coil 19
+Manual,Input,Bool,Coil 20
+Pusher(Front Limit),Input,Bool,Coil 21
+Pusher (Back Limit),Input,Bool,Coil 22
+Vision Sensor 1,Input,Bool,Coil 23
+Vision Sensor 2,Input,Bool,Coil 24
+Vision Sensor 2,Input,Bool,Coil 25
+Sensor_Pusher,Input,Bool,Coil 26
+Conveyor 0,Output,Bool,Input 0
+Conveyor 1,Output,Bool,Input 1
+Conveyor 2,Output,Bool,Input 2
+Conveyor 3,Output,Bool,Input 3
+Load,Output,Bool,Input 5
+Unload,Output,Bool,Input 6
+Up,Output,Bool,Input 7
+Down,Output,Bool,Input 8
+Slow,Output,Bool,Input 9
+Warning light,Output,Bool,Input 10
+Start light,Output,Bool,Input 11
+Reset light,Output,Bool,Input 12
+Stop light,Output,Bool,Input 13
+Floor 1,Output,Bool,Input 14
+Floor 2,Output,Bool,Input 15
+Floor 3,Output,Bool,Input 16
+Green 1,Output,Bool,Input 17
+Yellow 1,Output,Bool,Input 18
+Red 1,Output,Bool,Input 19
+Green 2,Output,Bool,Input 20
+Yellow 2,Output,Bool,Input 21
+Red 2,Output,Bool,Input 22
+Green 3,Output,Bool,Input 23
+Yellow 3,Output,Bool,Input 24
+Red 3,Output,Bool,Input 25
+Emitter 0,Output,Bool,Input 26
+Emitter 1 (Emit),Output,Bool,Input 27
+Emitter 2(Emit),Output,Bool,Input 28
+Emitter 3(Emit),Output,Bool,Input 29
+Pusher,Output,Bool,Input 30
+Cinta_Salida_GOOD,Output,Bool,Input 31
+Cinta_Salida_Defetuoso,Output,Bool,Input 32
+Remover_GOOD,Output,Bool,Input 33
+Remover_Defectuosos,Output,Bool,Input 34
+Display,Output,Int,Input Reg 0
+Emitter 1 (Base),Output,Int,Input Reg 1
+Emitter 1 (Part),Output,Int,Input Reg 2
+Emitter 2 (Base),Output,Int,Input Reg 3
+Emitter 2 (Part),Output,Int,Input Reg 4
+Emitter 3 (Base),Output,Int,Input Reg 5
+Emitter 3 (Part),Output,Int,Input Reg 6

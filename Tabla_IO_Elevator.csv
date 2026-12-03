@@ -9,8 +9,8 @@ Sensor;At 0 (low);Coil 6;%IX20.6;xAt0_Low;mapeado
 Sensor;At 0 (high);Coil 7;%IX20.7;xAt0_High;mapeado
 Sensor;At 1 (low);Coil 8;%IX21.0;xAt1_Low;mapeado
 Sensor;At 1 (high);Coil 9;%IX21.1;xAt1_High;mapeado
-Sensor;At 2 (low);Coil 10;%IX21.2;xAt2_Low;mapeado
-Sensor;At 2 (high);Coil 11;%IX21.3;xAt2_High;mapeado
+Sensor;At 2 (low);Coil 10;%IX21.2;xAt2_Low;restaurado
+Sensor;At 2 (high);Coil 11;%IX21.3;xAt2_High;restaurado
 Sensor;At 3 (low);Coil 12;%IX21.4;xAt3_Low;mapeado
 Sensor;At 3 (high);Coil 13;%IX21.5;xAt3_High;mapeado
 Sensor;Start;Coil 14;%IX21.6;xStart;mapeado
@@ -19,13 +19,13 @@ Sensor;Stop;Coil 16;%IX22.0;xStop;mapeado
 Sensor;Emergency stop;Coil 17;%IX22.1;xEmergencyStop;mapeado
 Sensor;Auto;Coil 18;%IX22.2;xAuto;mapeado
 Sensor;FACTORY I/O (Running);Coil 19;%IX22.3;xFIORunning;mapeado
-Sensor;Manual;Coil 20;%IX22.4;xManual;ANADIR
-Sensor;Pusher(Front Limit);Coil 21;%IX22.5;xPusherFrontLimit;ANADIR
-Sensor;Pusher (Back Limit);Coil 22;%IX22.6;xPusherBackLimit;ANADIR
-Sensor;Vision Sensor 1;Coil 23;%IX22.7;xVision1;ANADIR
-Sensor;Vision Sensor 2;Coil 24;%IX23.0;xVision2;ANADIR
-Sensor;Vision Sensor 3;Coil 25;%IX23.1;xVision3;ANADIR
-Sensor;Sensor_Pusher;Coil 26;%IX23.2;xSensorPusher;ANADIR
+Sensor;Manual;Coil 20;%IX22.4;xManual;mapeado
+Sensor;Pusher(Front Limit);Coil 21;%IX22.5;xPusherFrontLimit;mapeado
+Sensor;Pusher (Back Limit);Coil 22;%IX22.6;xPusherBackLimit;mapeado
+Sensor;Vision Sensor 1;Coil 23;%IX22.7;xVision1;mapeado
+Sensor;Vision Sensor 2;Coil 24;%IX23.0;xVision2;mapeado
+Sensor;Vision Sensor 2 (duplicado);Coil 25;%IX23.1;xVision3;revisar nombre
+Sensor;Sensor_Pusher;Coil 26;%IX23.2;xSensorPusher;mapeado
 Actuador;Conveyor 0;Input 0;%QX20.0;yConveyor0;mapeado
 Actuador;Conveyor 1;Input 1;%QX20.1;yConveyor1;mapeado
 Actuador;Conveyor 2;Input 2;%QX20.2;yConveyor2;mapeado
@@ -52,13 +52,19 @@ Actuador;Red 2;Input 22;%QX22.6;yRed2;mapeado
 Actuador;Green 3;Input 23;%QX22.7;yGreen3;mapeado
 Actuador;Yellow 3;Input 24;%QX23.0;yYellow3;mapeado
 Actuador;Red 3;Input 25;%QX23.1;yRed3;mapeado
-Actuador;Emitter 0;Input 26;%QX23.2;yEmitter0;ANADIR
-Actuador;Emitter 1;Input 27;%QX23.3;yEmitter1;ANADIR
-Actuador;Emitter 2;Input 28;%QX23.4;yEmitter2;ANADIR
-Actuador;Emitter 3;Input 29;%QX23.5;yEmitter3;ANADIR
-Actuador;Pusher;Input 30;%QX23.6;yPusher;ANADIR
-Actuador;Cinta_Salida_GOOD;Input 31;%QX23.7;ySalidaGood;ANADIR
-Actuador;Cinta_Salida_Defetuoso;Input 32;%QX24.0;ySalidaDefective;ANADIR
-Actuador;Remover_GOOD;Input 33;%QX24.1;yRemoverGood;ANADIR
-Actuador;Remover_Defectuosos;Input 34;%QX24.2;yRemoverDefective;ANADIR
+Actuador;Emitter 0;Input 26;%QX23.2;yEmitter0;mapeado
+Actuador;Emitter 1 (Emit);Input 27;%QX23.3;yEmitter1;ajustado
+Actuador;Emitter 2(Emit);Input 28;%QX23.4;yEmitter2;ajustado
+Actuador;Emitter 3(Emit);Input 29;%QX23.5;yEmitter3;ajustado
+Actuador;Pusher;Input 30;%QX23.6;yPusher;mapeado
+Actuador;Cinta_Salida_GOOD;Input 31;%QX23.7;ySalidaGood;mapeado
+Actuador;Cinta_Salida_Defetuoso;Input 32;%QX24.0;ySalidaDefective;mapeado
+Actuador;Remover_GOOD;Input 33;%QX24.1;yRemoverGood;mapeado
+Actuador;Remover_Defectuosos;Input 34;%QX24.2;yRemoverDefective;mapeado
 Actuador;Display;Input Reg 0;%QW0;wDisplay;mapeado
+Actuador;Emitter 1 (Base);Input Reg 1;%QW1;wEmitter1Base;nuevo
+Actuador;Emitter 1 (Part);Input Reg 2;%QW2;wEmitter1Part;nuevo
+Actuador;Emitter 2 (Base);Input Reg 3;%QW3;wEmitter2Base;nuevo
+Actuador;Emitter 2 (Part);Input Reg 4;%QW4;wEmitter2Part;nuevo
+Actuador;Emitter 3 (Base);Input Reg 5;%QW5;wEmitter3Base;nuevo
+Actuador;Emitter 3 (Part);Input Reg 6;%QW6;wEmitter3Part;nuevo

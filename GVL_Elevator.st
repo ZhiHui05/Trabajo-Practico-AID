@@ -9,7 +9,7 @@
     Base en este proyecto:
         Bobinas            -> %IX20.0 ...
         Entradas discretas -> %QX20.0 ...
-        Registros Input    -> Display en %QW0
+        Registros Input    -> %QW0 (Display) y %QW1..%QW6 (emisores)
 
     Si en tu proyecto las direcciones son otras, lo importante es
     respetar el ORDEN de los canales (Coil 0, Coil 1, ...).
@@ -39,13 +39,13 @@ VAR_GLOBAL
     xEmergencyStop      : BOOL;   // Coil 17 -> %IX22.1
     xAuto               : BOOL;   // Coil 18 -> %IX22.2
     xFIORunning         : BOOL;   // Coil 19 -> %IX22.3
-    xManual             : BOOL;   // Coil 20 -> %IX22.4  (anadir en Factory I/O)
-    xPusherFrontLimit   : BOOL;   // Coil 21 -> %IX22.5  (anadir)
-    xPusherBackLimit    : BOOL;   // Coil 22 -> %IX22.6  (anadir)
-    xVision1            : BOOL;   // Coil 23 -> %IX22.7  (anadir)
-    xVision2            : BOOL;   // Coil 24 -> %IX23.0  (anadir)
-    xVision3            : BOOL;   // Coil 25 -> %IX23.1  (anadir)
-    xSensorPusher       : BOOL;   // Coil 26 -> %IX23.2  (anadir)
+    xManual             : BOOL;   // Coil 20 -> %IX22.4
+    xPusherFrontLimit   : BOOL;   // Coil 21 -> %IX22.5
+    xPusherBackLimit    : BOOL;   // Coil 22 -> %IX22.6
+    xVision1            : BOOL;   // Coil 23 -> %IX22.7
+    xVision2            : BOOL;   // Coil 24 -> %IX23.0
+    xVision3            : BOOL;   // Coil 25 -> %IX23.1  (2do Vision Sensor 2: renombrar a Vision Sensor 3)
+    xSensorPusher       : BOOL;   // Coil 26 -> %IX23.2
 
     // ============================================================
     // ACTUADORES: PLC -> Factory I/O  (Inputs -> %QX20.x...)
@@ -76,18 +76,24 @@ VAR_GLOBAL
     yGreen3             : BOOL;   // Input 23 -> %QX22.7
     yYellow3            : BOOL;   // Input 24 -> %QX23.0
     yRed3               : BOOL;   // Input 25 -> %QX23.1
-    yEmitter0           : BOOL;   // Input 26 -> %QX23.2  (anadir)
-    yEmitter1           : BOOL;   // Input 27 -> %QX23.3  (anadir)
-    yEmitter2           : BOOL;   // Input 28 -> %QX23.4  (anadir)
-    yEmitter3           : BOOL;   // Input 29 -> %QX23.5  (anadir)
-    yPusher             : BOOL;   // Input 30 -> %QX23.6  (anadir)
-    ySalidaGood         : BOOL;   // Input 31 -> %QX23.7  (anadir)
-    ySalidaDefective    : BOOL;   // Input 32 -> %QX24.0  (anadir)
-    yRemoverGood        : BOOL;   // Input 33 -> %QX24.1  (anadir)
-    yRemoverDefective   : BOOL;   // Input 34 -> %QX24.2  (anadir)
+    yEmitter0           : BOOL;   // Input 26 -> %QX23.2
+    yEmitter1           : BOOL;   // Input 27 -> %QX23.3  (Emitter 1 (Emit))
+    yEmitter2           : BOOL;   // Input 28 -> %QX23.4  (Emitter 2(Emit))
+    yEmitter3           : BOOL;   // Input 29 -> %QX23.5  (Emitter 3(Emit))
+    yPusher             : BOOL;   // Input 30 -> %QX23.6
+    ySalidaGood         : BOOL;   // Input 31 -> %QX23.7
+    ySalidaDefective    : BOOL;   // Input 32 -> %QX24.0
+    yRemoverGood        : BOOL;   // Input 33 -> %QX24.1
+    yRemoverDefective   : BOOL;   // Input 34 -> %QX24.2
 
     // ============================================================
-    // VALOR ENTERO
+    // VALORES ENTEROS: PLC -> Factory I/O (Input Registers)
     // ============================================================
     wDisplay            : WORD;   // Input Reg 0 -> %QW0
+    wEmitter1Base       : WORD;   // Input Reg 1 -> %QW1
+    wEmitter1Part       : WORD;   // Input Reg 2 -> %QW2
+    wEmitter2Base       : WORD;   // Input Reg 3 -> %QW3
+    wEmitter2Part       : WORD;   // Input Reg 4 -> %QW4
+    wEmitter3Base       : WORD;   // Input Reg 5 -> %QW5
+    wEmitter3Part       : WORD;   // Input Reg 6 -> %QW6
 END_VAR
