@@ -1,0 +1,32 @@
+# ---------------------------------------------------------------
+# CODESYS: artefactos de compilación (se regeneran al compilar,
+# cambian en cada build y provocan conflictos entre compañeros)
+# ---------------------------------------------------------------
+*.bootinfo
+*.bootinfo_guids
+*.compileinfo
+*.precompilecache
+*.compiled
+*.~u
+*.opt
+
+# Copias de seguridad y cachés del proyecto CODESYS
+*.bak
+_BootProject/
+
+# ---------------------------------------------------------------
+# Office: ficheros temporales de bloqueo de Word
+# ---------------------------------------------------------------
+~$*
+
+# ---------------------------------------------------------------
+# Python (scripts de extracción)
+# ---------------------------------------------------------------
+__pycache__/
+*.pyc
+
+# ---------------------------------------------------------------
+# Windows
+# ---------------------------------------------------------------
+Thumbs.db
+desktop.ini
