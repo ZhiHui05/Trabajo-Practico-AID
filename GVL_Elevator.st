@@ -96,4 +96,54 @@ VAR_GLOBAL
     wEmitter2Part       : WORD;   // Input Reg 4 -> %QW4
     wEmitter3Base       : WORD;   // Input Reg 5 -> %QW5
     wEmitter3Part       : WORD;   // Input Reg 6 -> %QW6
+
+    // ============================================================
+    // EMISORES: peticiones, estado y alarmas (proceso, no van a Modbus)
+    // Las escribe/lee PRG_Emisores. La secuencia solo pone xPedirPiezaN
+    // y puede leer xPiezaListaN / xFalloEmisorN / xEmisorN Ocupado.
+    // ============================================================
+    xPedirPieza1        : BOOL;   // TRUE = pedir una pieza en el piso 1 (flanco)
+    xPedirPieza2        : BOOL;   // TRUE = pedir una pieza en el piso 2 (flanco)
+    xPedirPieza3        : BOOL;   // TRUE = pedir una pieza en el piso 3 (flanco)
+
+    xPiezaLista1        : BOOL;   // Pulso: pieza emitida y detectada en el piso 1
+    xPiezaLista2        : BOOL;   // Pulso: pieza emitida y detectada en el piso 2
+    xPiezaLista3        : BOOL;   // Pulso: pieza emitida y detectada en el piso 3
+
+    xEmisor1Ocupado     : BOOL;   // Emisor 1 emitiendo / esperando pieza
+    xEmisor2Ocupado     : BOOL;   // Emisor 2 emitiendo / esperando pieza
+    xEmisor3Ocupado     : BOOL;   // Emisor 3 emitiendo / esperando pieza
+
+    xFalloEmisor1       : BOOL;   // Alarma: no llego la pieza del piso 1
+    xFalloEmisor2       : BOOL;   // Alarma: no llego la pieza del piso 2
+    xFalloEmisor3       : BOOL;   // Alarma: no llego la pieza del piso 3
+END_VAR
+
+(*
+    Mascaras de los tags "Part" y "Base" de los emisores en modo
+    "Controller defined" de Factory I/O.
+
+    Part (campo de bits de 16 bits):
+        bit5  = 16    RawMaterialBlue
+        bit6  = 32    RawMaterialGreen
+        bit7  = 64    RawMaterialMetal
+        bit13 = 4096  ProductLidMetal   (tapa defectuosa)
+        bit14 = 8192  StackableBox
+    Base:
+        bit1 = 1  Pallet
+        bit2 = 2  Square pallet
+        bit3 = 4  Stackable box
+*)
+VAR_GLOBAL CONSTANT
+    PART_NONE           : WORD := 16#0000;
+    PART_RAW_BLUE       : WORD := 16#0010;   // 16
+    PART_RAW_GREEN      : WORD := 16#0020;   // 32
+    PART_RAW_METAL      : WORD := 16#0040;   // 64
+    PART_LID_METAL      : WORD := 16#1000;   // 4096
+    PART_STACKABLE_BOX  : WORD := 16#2000;   // 8192
+
+    BASE_NONE           : WORD := 16#0000;
+    BASE_PALLET         : WORD := 16#0001;
+    BASE_SQUARE_PALLET  : WORD := 16#0002;
+    BASE_STACKABLE_BOX  : WORD := 16#0004;
 END_VAR
