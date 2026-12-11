@@ -7,13 +7,21 @@
         Base : WORD  -> mascara de bits de la base (0 = sin base)
 
     Este bloque:
-        1. Al recibir una peticion (flanco de xPedir) pone xEmit = TRUE.
-        2. Espera a que el sensor "At i" del piso detecte la pieza.
+        1. Al recibir una peticion (flanco de xPedir) SORTEA la pieza:
+           con probabilidad lrProbNok elige wPartNok (tapa de metal) y
+           si no, wPartOk (materia prima buena).
+        2. Pone xEmit = TRUE y espera a que el sensor "At i" detecte la pieza.
         3. Al detectarla baja xEmit y da un pulso de 1 ciclo en xPiezaOk.
         4. Si la pieza no llega antes de tTimeout, baja xEmit y activa xFallo.
            xFallo se borra con xReset.
 
-    Las mascaras Part/Base las escribe PRG_Emisores, no este FB.
+    El numero pseudoaleatorio se genera con un LCG (Linear Congruential
+    Generator), el mismo metodo que el proyecto de ejemplo:
+        semilla := semilla * 1664525 + 1013904223
+        aleatorio := semilla / 2^32          -> [0.0 , 1.0)
+
+    Este FB NO escribe las mascaras en el GVL: saca la elegida por wPart
+    y PRG_Emisores la copia a GVL.wEmitterNPart.
 *)
 FUNCTION_BLOCK FB_Emisor
 VAR_INPUT
@@ -21,13 +29,19 @@ VAR_INPUT
     xPiezaDetectada : BOOL;           // Sensor "At i" del piso
     xReset          : BOOL;           // Reset de fallo
     tTimeout        : TIME := T#25S;  // > "Max Time to Emit" + recorrido de cinta
+    wPartOk         : WORD;           // Mascara de la pieza buena
+    wPartNok        : WORD;           // Mascara de la pieza defectuosa (tapa metal)
+    lrProbNok       : REAL := 0.5;    // Probabilidad de defecto (0.0 .. 1.0)
 END_VAR
 
 VAR_OUTPUT
-    xEmit    : BOOL;                  // -> GVL.yEmitterN
-    xOcupado : BOOL;                  // Emitiendo / esperando la pieza
-    xPiezaOk : BOOL;                  // Pulso de 1 ciclo: pieza emitida y detectada
-    xFallo   : BOOL;                  // No llego la pieza (se borra con xReset)
+    xEmit       : BOOL;               // -> GVL.yEmitterN
+    xOcupado    : BOOL;               // Emitiendo / esperando la pieza
+    xPiezaOk    : BOOL;               // Pulso de 1 ciclo: pieza emitida y detectada
+    xFallo      : BOOL;               // No llego la pieza (se borra con xReset)
+    wPart       : WORD;               // Mascara elegida -> GVL.wEmitterNPart
+    xNok        : BOOL;               // TRUE si la pieza elegida es la defectuosa
+    lrAleatorio : REAL;               // Ultimo numero generado (0.0 .. 1.0)
 END_VAR
 
 VAR
@@ -35,7 +49,16 @@ VAR
     tonFallo   : TON;
     iEstado    : INT;                 // 0 = reposo, 10 = emitiendo, 20 = fallo
     xPendiente : BOOL;                // Peticion aceptada, pendiente de emitir
+    udiSemilla : UDINT;               // Estado del generador pseudoaleatorio (LCG)
+    bIniciado  : BOOL;                // Semilla inicializada
 END_VAR
+
+// Semilla del generador (solo la primera vez)
+IF NOT bIniciado THEN
+    udiSemilla := UDINT#123456789;
+    wPart      := wPartOk;
+    bIniciado  := TRUE;
+END_IF;
 
 // Vigilancia: cuenta solo mientras se espera la pieza
 tonFallo(IN := (iEstado = 10), PT := tTimeout);
@@ -63,6 +86,19 @@ CASE iEstado OF
             xPendiente := FALSE;
             xFallo     := TRUE;
         ELSE
+            // ----- Sorteo de la pieza (LCG) -----
+            udiSemilla  := udiSemilla * UDINT#1664525 + UDINT#1013904223;
+            lrAleatorio := UDINT_TO_REAL(udiSemilla) / 4294967296.0;
+
+            IF (lrProbNok > 0.0) AND (wPartNok <> 0)
+               AND (lrAleatorio < lrProbNok) THEN
+                wPart := wPartNok;    // defectuosa
+                xNok  := TRUE;
+            ELSE
+                wPart := wPartOk;     // buena
+                xNok  := FALSE;
+            END_IF;
+
             xPendiente := FALSE;
             xEmit      := TRUE;
             xOcupado   := TRUE;

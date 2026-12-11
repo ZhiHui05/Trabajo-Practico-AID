@@ -117,6 +117,19 @@ VAR_GLOBAL
     xFalloEmisor1       : BOOL;   // Alarma: no llego la pieza del piso 1
     xFalloEmisor2       : BOOL;   // Alarma: no llego la pieza del piso 2
     xFalloEmisor3       : BOOL;   // Alarma: no llego la pieza del piso 3
+
+    // ------------------------------------------------------------
+    // Simulacion de pieza defectuosa (tapa de metal)
+    // ------------------------------------------------------------
+    lrPorcentajeFallo   : REAL := 0.5;  // 0.0 = nunca, 1.0 = siempre (0.5 = 50 %)
+
+    xPiezaNok1          : BOOL;   // La pieza elegida para P1 es defectuosa
+    xPiezaNok2          : BOOL;   // La pieza elegida para P2 es defectuosa
+    xPiezaNok3          : BOOL;   // La pieza elegida para P3 es defectuosa
+
+    lrAleatorio1        : REAL;   // Ultimo numero aleatorio de P1 (0.0 .. 1.0)
+    lrAleatorio2        : REAL;   // Ultimo numero aleatorio de P2
+    lrAleatorio3        : REAL;   // Ultimo numero aleatorio de P3
 END_VAR
 
 (*
