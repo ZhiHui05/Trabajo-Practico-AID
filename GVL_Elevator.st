@@ -130,6 +130,13 @@ VAR_GLOBAL
     lrAleatorio1        : REAL;   // Ultimo numero aleatorio de P1 (0.0 .. 1.0)
     lrAleatorio2        : REAL;   // Ultimo numero aleatorio de P2
     lrAleatorio3        : REAL;   // Ultimo numero aleatorio de P3
+
+    // ------------------------------------------------------------
+    // Calidad de la caja (tapa de metal detectada por vision)
+    // ------------------------------------------------------------
+    xNuevaCaja          : BOOL;   // La secuencia la pone a TRUE al empezar caja
+    xCajaNok            : BOOL;   // La caja actual contiene al menos una tapa de metal
+    iTapasMetal         : INT;    // Contador total de tapas de metal detectadas
 END_VAR
 
 (*
@@ -152,6 +159,11 @@ VAR_GLOBAL CONSTANT
     PART_RAW_BLUE       : WORD := 16#0010;   // 16
     PART_RAW_GREEN      : WORD := 16#0020;   // 32
     PART_RAW_METAL      : WORD := 16#0040;   // 64
+    PART_BASE_BLUE      : WORD := 16#0080;   // 128
+    PART_BASE_GREEN     : WORD := 16#0100;   // 256
+    PART_BASE_METAL     : WORD := 16#0200;   // 512
+    PART_LID_BLUE       : WORD := 16#0400;   // 1024
+    PART_LID_GREEN      : WORD := 16#0800;   // 2048
     PART_LID_METAL      : WORD := 16#1000;   // 4096
     PART_STACKABLE_BOX  : WORD := 16#2000;   // 8192
 
