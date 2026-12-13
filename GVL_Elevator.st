@@ -136,6 +136,7 @@ VAR_GLOBAL
     // ------------------------------------------------------------
     xNuevaCaja          : BOOL;   // La secuencia la pone a TRUE al empezar caja
     xCajaNok            : BOOL;   // La caja actual contiene al menos una tapa de metal
+    xCajaOk             : BOOL;   // La caja actual no lleva ninguna tapa (NOT xCajaNok)
     iTapasMetal         : INT;    // Contador total de tapas de metal detectadas
 END_VAR
 
