@@ -1,0 +1,115 @@
+G R A F C E T · U N E - E N 6 0 8 4 8 : 2 0 2 2
+Trabajo_Elevator_LZH_MMC.project · Application · CODESYS V3.5 SP22 Patch 2
+Verificación y trazabilidad
+Resumen · compilación CODESYS (0 errores / 3 avisos) · 8 fuentes · checklist de 10 puntos · 3 agentes
+✓
+VERIFICADO · 0 errores de compilación
+3 avisos C195 no bloqueantes (INT→WORD en Random_Emmiters) · CODESYS V3.5 SP22 Patch 2 (3.5.22.20) · 8 SFC activos + G0 y G_HOMING derivados
+0
+errores
+3
+avisos C195
+10
+GRAFCET
+Resumen de la verificación
+La verificación contrasta el contenido y los diagramas con las fuentes del proyecto: etapas y transiciones con los XML
+exportados, literalidad de las receptividades, ecuaciones y supervisión con ST_Proyecto.st, simbología UNE-EN 60848:2022,
+ausencia de texto cortado o solapado y compilación CODESYS. Resultado: los 8 SFC activos y los derivados G0/G_HOMING
+quedan trazados sin discrepancias; las 16 salidas con ecuación en ST_Proyecto llevan AND H, con la excepción documentada de
+yEmitter1..3, sobrescritas por Random_Emmiters (LD, activo tras ST_Proyecto) sin AND H (observación 11); se documentan las
+limitaciones funcionales y de alcance respecto al enunciado (GEMMA D2, alarmas, condiciones iniciales, parciales §9 sin SFC
+independiente, etc.).
+Resultado de compilación CODESYS
+CODESYS V3.5 SP22 Patch 2 (3.5.22.20): 0 errores · 3 avisos C195 (no bloqueantes), todos en Random_Emmiters por conversión
+implícita INT→WORD: la salida PIEZA_OUT (INT) de FB_SeleccionAleatoria1, 2 y 3 se conecta a GVL.wEmitter1Part,
+GVL.wEmitter2Part y GVL.wEmitter3Part (WORD). El proyecto compila sin errores.
+Fuentes de verdad contrastadas
+Trabajo_Elevator_LZH_MMC.project
+Proyecto CODESYS abierto (aplicación Application, compilador 3.5.22.20); fuente de
+POUs, tareas y resultado de compilación.
+codesys_export/*.xml ·
+informe_grafcets/raw_sfc.json
+Exportación PLCopen XML de los SFC (activos y legacy); de aquí se extraen literalmente
+etapas, transiciones y receptividades, normalizadas en raw_sfc.json.
+codesys_export/ST_Proyecto.st
+Lógica de supervisión (emergencia, Stop, reset, modos, visión, contadores) y ecuaciones
+de las 17 salidas; fuente de G0, G_HOMING y de la tabla de acciones.
+codesys_export/project.txt
+Tareas, librerías y dispositivos: MainTask (t#20 ms, prioridad 1) ejecuta ModoMarcha,
+ST_Proyecto y Random_Emmiters; VISU_TASK (100 ms, prioridad 31) ejecuta
+VisuElems.VISU_PRG.
+codesys_export/GVL.st
+Declaración de variables globales y detectores de flanco (R_TRIG/F_TRIG); confirma
+nombres y tipos usados en las ecuaciones.
+Enunciado_Ascensor.md (§4-§9)
+Requisitos de funcionamiento, modelo GEMMA de referencia (§8) y requisitos
+GRAFCET/PLC (§9); se usa para contrastar, no para inventar implementación.
+informe_grafcets/grafects.json ·
+build_data.py
+Datos normalizados y comprobaciones de correspondencia de los SFC frente a
+raw_sfc.json; entrada de los diagramas y del recuento de pasos/transiciones.
+codesys_export/Random_Emmiters.xml ·
+Random_Emmiters.st
+PROGRAM en LD activo en MainTask (ejecutado después de ST_Proyecto): 3 redes con
+contactos fbFloor1.E13.x, fbFloor2.E15.x y fbFloor3.E17.x → FB_SeleccionAleatoria1..3 →
+bobinas GVL.yEmitter1/2/3 (desde OUT, pulso TP T#2S) y salidas PIEZA_OUT →
+GVL.wEmitter1Part..3Part; fuente de la observación 11.
+Checklist de verificación
+✓
+Correspondencia de etapas y transiciones de cada SFC activo con raw_sfc.json: ModoMarcha 4/5, FB_AUTO 12/13,
+FB_MANUAL 15/21, FB_FLOOR_0..3 3/4 cada uno y FB_SALIDA 5/6.
+✓
+Receptividades copiadas literalmente de los XML exportados, sin prefijo GVL. y con solo normalización de espacios.
+✓
+Acciones, prioridades y ecuaciones contrastadas con ST_Proyecto.st; G0, G_HOMING y las 17 filas de la tabla de acciones
+derivadas de él.
+✓
+Simbología UNE-EN 60848:2022: etapa inicial doble cuadrado, etapa cuadrada, transición con receptividad,
+divergencia/convergencia OR, AND solo en leyenda, acción N, acción condicional, salto y retorno.
+✓
+Sin texto cortado, solapado ni fuera de página en diagramas, leyenda y tablas (revisión visual del PDF rasterizado).
+✓
+Compilación CODESYS: 0 errores y 3 avisos C195 no bloqueantes en Random_Emmiters (INT→WORD en
+GVL.wEmitter1Part..3Part).
+✓
+Trazabilidad de alcance: 8 SFC activos y derivados G0/G_HOMING; las copias legacy no invocadas no se dibujan.
+✓
+Excepción de alcance documentada: Random_Emmiters (PROGRAM en LD, activo en MainTask tras ST_Proyecto) escribe
+yEmitter1..3 y wEmitter1Part..3Part; sobrescribe las ecuaciones de ST_Proyecto para yEmitter1..3 sin AND con H
+(observación 11).
+✓
+Parciales §9 sin SFC independiente documentados: G_Elevador, G_Caja y G_Rechazo; yUp/yDown/yLoad en
+FB_AUTO/FB_MANUAL, pusher en FB_SALIDA E24-E25 y G_HOMING derivado de yDown (observación 12).
+✓
+content.json válido en UTF-8 (json.load) y sin datos inventados; las limitaciones funcionales respecto al enunciado se
+documentan en GEMMA y observaciones.
+Agentes intervinientes
+Contenido
+Redacción de los textos estructurados (portada, leyenda, alcance, arquitectura, G0, GEMMA, notas de acciones y verificación)
+en content.json a partir de las fuentes.
+Diagramas/PDF
+Generación de los SVG GRAFCET, maquetación HTML/CSS y ensamblado del PDF final con Playwright/Chrome y pypdf.
+Verificador independiente
+Comprobación de correspondencia con las fuentes, simbología, compilación, legibilidad y ausencia de recortes o solapes;
+informe de verificación asociado.
+Informe del agente verificador independiente
+Verificación independiente realizada (29/12/2026): veredicto APTO CON OBSERVACIONES · 28/28 comprobaciones automáticas
+PASS · 0 BLOQUEANTE/MAYOR/MENOR · única observación no bloqueante: tipografía compacta en notas (F10). Informe completo
+en la página 15 y en VERIFICATION.md.
+1 · Fuentes de verdad
+Proyecto CODESYS abierto, XML de SFC, ST_Proyecto.st,
+project.txt, GVL.st, enunciado §4–§9 y datos normalizados.
+2 · Normalización y contraste
+raw_sfc.json y grafects.json conservan etapas,
+transiciones y receptividades; content.json aporta textos,
+GEMMA y notas de alcance.
+3 · Diagramas y PDF
+SVG en milímetros con fuentes DejaVu + HTML/CSS + Chrome
+(Playwright) y unión con pypdf; numeración global «Página X /
+15».
+4 · Comprobación y revisión
+pymupdf: 15 páginas, texto extraíble, rasterizado a 110 dpi
+revisado visualmente; verificación independiente realizada:
+APTO CON OBSERVACIONES (pág. 15).
+Trabajo_Elevator_LZH_MMC · GRAFCETs del sistema · Verificación y trazabilidad
+Página 14 / 15

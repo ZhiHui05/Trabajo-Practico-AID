@@ -1,0 +1,150 @@
+G R A F C E T · U N E - E N 6 0 8 4 8 : 2 0 2 2
+Trabajo_Elevator_LZH_MMC.project · Application · CODESYS V3.5 SP22 Patch 2
+G0 · Lógica de supervisión, emergencia y rearme
+Notas de detalle de G0 · secuencia S4 → S5 → S0 · variables reseteadas y pulsos SFCReset
+S4
+S5
+S0
+xEmergencyStop ∧ ¬xResetEmergenciaPendiente
+seta liberada
+TRUE (scan siguiente)
+xEmergenciaActiva := FALSE
+Seta pulsada · prioridad máxima
+xEmergenciaActiva := TRUE; xResetEmergenciaPendiente :=
+FALSE; H = 0 → 16 salidas de ST_Proyecto a cero (yEmitter1..3
+pueden seguir hasta 2 s, obs. 11). No se ejecutan modos,
+producción ni parciales.
+Rearme en un scan (S5)
+xResetEmergenciaPendiente := TRUE; pulso SFCReset en fbAuto, fbManual,
+fbFloor0..3, fbSalida y ModoMarcha; reset de las variables de estado.
+Reposo / condiciones iniciales (S0)
+xEmergenciaActiva := FALSE en el scan siguiente; los SFC quedan en
+E0/E30/E40/E10/E12/E14/E16/E22. Sin rearranque automático: hace falta Start.
+Notas de supervisión, Stop, Reset y visión
+Emergencia y rearme
+Variables de estado reseteadas al liberar la seta (S5 · 1 scan)
+xParoActivo
+xResetPendiente
+xAutoIniciado
+xManualIniciado
+xCajaNOK
+xCajaNOKLote
+Num_Lotes
+HMI_OK
+HMI_1
+HMI_2
+HMI_3
+wDisplay
+Pulsos SFCReset (un scan) y efecto en las etapas
+fbAuto
+fbManual
+fbFloor0
+fbFloor1
+fbFloor2
+fbFloor3
+fbSalida
+ModoMarcha
+En el scan siguiente se libera ModoMarcha.SFCReset, se limpian xResetEmergenciaPendiente y xEmergenciaActiva, y los
+SFC quedan en sus etapas iniciales (E0, E30, E40, E10, E12, E14, E16, E22). El homing es yDown con E0 ∧ ¬xAt0_Low; no hay
+rearranque automático.
+Lectura de las etapas de G0 (resumen)
+S0
+Reposo / condiciones iniciales (doble cuadrado); mientras E0 está activo limpia paro, reset y flags de inicio.
+S1
+Producción: G_MODO en E1/E2/E3 (Auto o Manual) con H = 1.
+S2
+Paro Stop: xParoActivo := TRUE, H = 0, SFC de producción congelado; se reanuda con xStart ∧ xStop (Stop
+liberado).
+S3
+Reset pendiente: xResetPendiente := TRUE; espera a que termine la caja/lote y G_MODO vuelva a E0.
+S4
+Emergencia (prioridad máxima): xEmergenciaActiva := TRUE, 16 salidas de ST_Proyecto a cero (excepción
+yEmitter1..3, obs. 11).
+S5
+Rearme (1 scan): SFCReset en todos los SFC y reset de variables; siguiente scan → S0.
+H = xHabilitacionSalidas := xEmergencyStop AND NOT
+xEmergenciaActiva AND NOT xParoActivo
+(ST_Proyecto); las 16 salidas con ecuación en
+ST_Proyecto se AND con H. Excepción: yEmitter1..3
+son sobrescritas después por Random_Emmiters (LD)
+sin AND con H (ver observación 11).
+xStop y xEmergencyStop son entradas NC: 1 = no
+actuado / seta liberada, 0 = pulsado / emergencia. En
+el código la condición de Stop es NOT xStop y la de
+emergencia NOT xEmergencyStop.
+Prioridad máxima de emergencia: el bloque IF NOT
+xEmergencyStop es el primero de ST_Proyecto y se
+ejecuta antes que modos, producción y salidas.
+Mientras xEmergenciaActiva = TRUE no se ejecutan la
+lógica de modos, los SFC parciales ni la visión/calidad.
+Emergencia y rearme: seta pulsada →
+xEmergenciaActiva := TRUE y
+xResetEmergenciaPendiente := FALSE; seta liberada →
+xResetEmergenciaPendiente := TRUE, pulso SFCReset
+en fbAuto, fbManual, fbFloor0..3, fbSalida y
+ModoMarcha y reset de las variables de estado
+(reset_vars). En el scan siguiente se libera
+ModoMarcha.SFCReset y se limpian
+xResetEmergenciaPendiente y xEmergenciaActiva.
+No hay rearranque automático: tras el rearme los SFC
+quedan en E0/E30/E40/E10/E12/E14/E16/E22 y se
+necesita Start (xStart). La transición E0→E1 de
+ModoMarcha usa xStart AND (xAuto OR xManual) AND
+xEmergencyStop por nivel, no por flanco.
+Stop: si (ModoMarcha.E1.x OR E2.x OR E3.x) AND NOT
+xStop → xParoActivo := TRUE; se congelan las etapas
+activas (no se llama a fbAuto/fbManual ni a los
+parciales) y H = 0. La reanudación con xStart solo
+ocurre con Stop liberado: el ELSIF xParoActivo AND
+xStart solo se evalúa si es falso el IF anterior
+(E1∨E2∨E3)∧¬xStop, por lo que equivale a xStart ∧
+xStop (receptividad xStart AND xStop); con Stop
+pulsado, Start no reanuda.
+Reset: si (ModoMarcha.E2.x OR E3.x) AND xReset →
+xResetPendiente := TRUE. En Auto se evalúa en E41
+de FB_AUTO (NOT xAuto OR xResetPendiente → salto a
+E30). En Manual xResetPendiente no se usa en
+FB_MANUAL: el fin de receta se decide en E43 y en
+E80/E81 por HMI_OK, Num_Lotes ≥ 5 o contadores
+HMI_i = 0; fbManual vuelve a E40 y ModoMarcha pasa
+a E0.
+Mientras ModoMarcha.E0 está activo se limpian
+xParoActivo, xResetPendiente, xAutoIniciado y
+xManualIniciado. E2/E3 saltan a E0 cuando
+fbAuto.E30.x AND xAutoIniciado o fbManual.E40.x AND
+xManualIniciado; xAutoIniciado/xManualIniciado se
+activan cuando el SFC de producción sale de su etapa
+inicial.
+Los SFC parciales fbFloor0..3 y fbSalida solo se
+ejecutan si NOT xEmergenciaActiva AND NOT
+xParoActivo. Si ModoMarcha no está en E2 y fbAuto no
+está en E30, ST_Proyecto lo resetea con un pulso de
+SFCReset; lo mismo hace con fbManual si no está en
+E3 y no está en E40.
+Visión y calidad: fuera de emergencia, xCajaNok :=
+TRUE si rtVisioni.Q (F_TRIG de xVisioni) y está activa
+E34/E36/E38 (Auto) o E51/E61/E71 (Manual); xCajaNok
+se limpia con FlancoF_E25.Q (flanco de bajada de E25
+de FB_SALIDA) y se congela en xCajaNokLote con
+FlancoF_AtExit.Q. Cuando fbManual.E40.x y
+¬xEmergenciaActiva, ST_Proyecto reinicia Num_Lotes
+:= 0 y HMI_OK := FALSE; Num_Lotes se incrementa con
+FlancoR_E52/E62/E72.Q y HMI_i se decrementa con
+FlancoR_Ati.Q si HMI_i > 0.
+D2 (fallo de proceso) y las alarmas A03/A07/A10 no
+tienen etapa ni estado propio en el SFC activo; no se
+representan como implementados. El proyecto no usa
+xState ni xStopCause.
+Prioridad máxima: el bloque de emergencia es el primero de ST_Proyecto y se evalúa siempre, antes que modos,
+producción y salidas.
+Seta pulsada (xEmergencyStop = 0, NC): xEmergenciaActiva := TRUE; xResetEmergenciaPendiente := FALSE; H = 0 y
+las 16 salidas de ST_Proyecto a cero; excepción: yEmitter1..3 pueden seguir activas hasta 2 s por la escritura posterior
+de Random_Emmiters sin AND H. No se ejecutan modos ni SFC parciales.
+Seta liberada: xResetEmergenciaPendiente := TRUE; pulso SFCReset en fbAuto, fbManual, fbFloor0..3, fbSalida y
+ModoMarcha; se resetean las variables de estado (reset_vars) y los SFC vuelven a sus etapas iniciales.
+Scan siguiente: ModoMarcha.SFCReset := FALSE; xResetEmergenciaPendiente := FALSE; xEmergenciaActiva := FALSE.
+Los SFC quedan en E0/E30/E40/E10/E12/E14/E16/E22; el homing es yDown con E0 y NOT xAt0_Low.
+No hay rearranque automático: hace falta Start tras el rearme. La caja en curso no se marca automáticamente como
+defectuosa: el rearme limpia xCajaNOK y xCajaNOKLote.
+Trabajo_Elevator_LZH_MMC · GRAFCETs del sistema · G0 · Notas de supervisión y rearme
+Página 5 / 15

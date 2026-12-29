@@ -1,0 +1,87 @@
+G R A F C E T · U N E - E N 6 0 8 4 8 : 2 0 2 2
+Trabajo_Elevator_LZH_MMC.project · Application · CODESYS V3.5 SP22 Patch 2
+G_FLOOR_0..3 · GRAFCETs parciales de servicio de piso
+FUNCTION_BLOCK FB_FLOOR_0..3 · 4 SFC activos · 3 etapas (E10..E21) / 4 transiciones cada uno · instancias GVL.fbFloor0..3
+G_FLOOR_0 · Servicio de planta baja (caja)
+FB_FLOOR_0 · instancia GVL.fbFloor0
+MainTask · t#20 ms
+xStart AND (xAuto OR xManual)
+FlancoR_AtElevator.Q
+E10
+N
+Inicial (CI)
+E11
+N
+yEmitter0
+N
+yConveyor0
+E18
+NOT xAuto AND(Num_Lotes >= 5)
+E10
+xAuto AND fbAuto.E31.x OR ( xManual
+AND fbManual.E41.x)
+E11
+Sin etapa de salida: la divergencia OR tras la etapa final decide salto a la inicial o reintento.
+G_FLOOR_1 · Servicio de piso 1 (azul)
+FB_FLOOR_1 · instancia GVL.fbFloor1
+MainTask · t#20 ms
+xStart AND (xAuto OR xManual)
+FlancoF_At1.Q AND E13.t >= T#1S
+E12
+N
+Inicial (CI)
+E13
+N
+yEmitter1 · xAt1
+N
+yConveyor1 · xAt1
+E19
+NOT xAuto AND(Num_Lotes >= 5)
+E12
+xAuto AND fbAuto.E34.x OR ( xManual
+AND fbManual.E51.x)
+E13
+Sin etapa de salida: la divergencia OR tras la etapa final decide salto a la inicial o reintento.
+G_FLOOR_2 · Servicio de piso 2 (metal)
+FB_FLOOR_2 · instancia GVL.fbFloor2
+MainTask · t#20 ms
+xStart AND (xAuto OR xManual)
+FlancoF_At2.Q AND E15.t >= T#1S
+E14
+N
+Inicial (CI)
+E15
+N
+yEmitter2 · xAt2
+N
+yConveyor2 · xAt2
+E20
+NOT xAuto AND(Num_Lotes >= 5)
+E14
+xAuto AND fbAuto.E36.x OR (xManual
+AND fbManual.E61.x)
+E15
+Sin etapa de salida: la divergencia OR tras la etapa final decide salto a la inicial o reintento.
+G_FLOOR_3 · Servicio de piso 3 (verde)
+FB_FLOOR_3 · instancia GVL.fbFloor3
+MainTask · t#20 ms
+xStart AND (xAuto OR xManual)
+FlancoF_At3.Q AND E17.t >= T#1S
+E16
+N
+Inicial (CI)
+E17
+N
+yEmitter3 · xAt3
+N
+yConveyor3 · xAt3
+E21
+NOT xAuto AND(Num_Lotes >= 5)
+E16
+xAuto AND fbAuto.E38.x OR ( xManual
+AND fbManual.E71.x)
+E17
+Sin etapa de salida: la divergencia OR tras la etapa final decide salto a la inicial o reintento.
+Nota (obs. 11): las acciones yEmitter/yConveyor están AND con H en ST_Proyecto; yEmitter1..3 son sobrescritas después por Random_Emmiters (LD, sin AND H) y pueden permanecer activas hasta 2 s tras Stop/emergencia.
+Trabajo_Elevator_LZH_MMC · GRAFCETs del sistema · G_FLOOR_0..3 · Parciales de piso
+Página 9 / 15

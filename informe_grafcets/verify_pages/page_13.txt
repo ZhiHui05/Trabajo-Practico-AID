@@ -1,0 +1,113 @@
+G R A F C E T · U N E - E N 6 0 8 4 8 : 2 0 2 2
+Trabajo_Elevator_LZH_MMC.project · Application · CODESYS V3.5 SP22 Patch 2
+GEMMA · Transiciones de referencia y notas
+15 transiciones del enunciado §8 · 7 notas de correspondencia con el código activo · estados no utilizados
+Transiciones de referencia (Enunciado §8)
+Transición
+Condición del enunciado
+A6 → A1
+cuando se alcanzan las condiciones iniciales
+A1 → F1
+↑Start, condiciones iniciales y receta válida
+F1 → A3
+↑xStop
+A3 → A4
+cuando se alcanza el punto seguro
+A4 → F1
+↑Start y la misma caja si la parada fue por Stop
+F1 → A2
+↑Reset
+A2 → F3
+al terminar el lote o la caja
+F3 → A4
+cuando terminan las maniobras de cierre
+A4 → A1
+cuando se alcanzan las condiciones iniciales en la rama de Reset
+cualquier estado → D1
+xEmergency = 1
+D1 → A5
+xEmergency = 0 y no hay fallo
+D1 → D2
+el fallo persiste tras el rearme
+D2 → A5
+el fallo se resuelve y xEmergency = 0
+A5 → A6
+xEmergency = 0 y no se está en condiciones iniciales
+F1 → D2
+cuando se detecta un fallo de proceso
+Estados del modelo de referencia (enunciado §8)
+A1
+Parada de la P.O. en estado inicial. Ascensor en planta baja, sin caja, cintas paradas y seta liberada
+(condiciones iniciales).
+A2
+Parada solicitada en fin de ciclo (Reset). Reset: termina la caja en curso, la descarga y no empieza otra; pasa
+por F3 y A4 hasta A1.
+A3
+Parada solicitada en estado determinado (Stop). Stop: conserva la caja; congela la etapa activa del GRAFCET
+de producción y detiene cintas y ascensor donde estén.
+A4
+Parada obtenida. Movimiento detenido; se puede reanudar la misma caja si la parada fue por Stop o volver a A1
+por la rama de Reset.
+A5
+Preparación para la reanudación tras un fallo. Seta liberada y Reset: descarte de la caja, homing y limpieza
+de alarmas.
+A6
+Puesta de la P.O. en estado inicial (homing). Homing al energizar o tras A5: lleva el ascensor a planta baja,
+comprueba sensores de nivel y deja la célula en condiciones iniciales.
+F1
+Producción normal. Ciclo completo de caja en Auto continuo (receta de solo lectura) o en Manual (receta HMI
+editable).
+F3
+Maniobras de cierre (rama de Reset). Descarga o desvío de la caja, apagado de emisores y ascensor en planta
+baja.
+D1
+Parada de urgencia por seta. xEmergency = 1: parada inmediata y salidas a cero (salvo yEmitter1..3, que
+Random_Emmiters puede mantener hasta 2 s sin H).
+D2
+Diagnóstico y tratamiento de fallo. Fallo por atasco (A03), pusher (A07) o Modbus (A10): parada segura, alarma
+y espera de resolución con Reset.
+Correspondencia con la implementación
+Balance de cobertura GEMMA
+9
+estados parciales (A1..A6, F1, F3,
+D1)
+1
+estado no implementado: D2 (fallo
+de proceso)
+0
+variables xState / xStopCause en el
+proyecto
+La correspondencia es una reconstrucción a partir de ModoMarcha (E0..E3) y de los flags de supervisión de ST_Proyecto
+(xParoActivo, xResetPendiente, xEmergenciaActiva, xResetEmergenciaPendiente). No hay gestión de alarmas ni diagnóstico
+en el código activo.
+Estados GEMMA no utilizados (justificación del enunciado §8)
+A7
+No se reanuda en estado determinado: tras un fallo se pasa por A5, A6 y A1.
+F2
+Preparar la caja y mover el ascensor forman parte de F1; el homing corresponde a A5 y A6.
+F4 / F5
+No hay verificación en desorden ni en orden: la visión es un control de calidad dentro de F1.
+F6
+No hay modo de pruebas ni jog.
+D3
+Ante cualquier fallo de máquina se para en D2; no hay producción en degradado (la tapa NOK es calidad, no
+fallo).
+El proyecto NO utiliza la variable xState ni xStopCause propuestas en el enunciado §8; la correspondencia GEMMA es una
+reconstrucción a partir de las etapas de ModoMarcha y de los flags de supervisión de ST_Proyecto.
+A1 ↔ ModoMarcha.E0.x junto con las etapas iniciales fbAuto.E30.x, fbManual.E40.x, fbFloor0..3 (E10/E12/E14/E16) y
+fbSalida.E22.x; mientras E0 está activo se limpian xParoActivo, xResetPendiente, xAutoIniciado y xManualIniciado.
+F1 ↔ ModoMarcha.E2.x (Auto, ejecuta fbAuto) o ModoMarcha.E3.x (Manual, ejecuta fbManual), con ¬xParoActivo y
+¬xEmergenciaActiva; los parciales se ejecutan en cada scan con ¬xEmergenciaActiva y ¬xParoActivo.
+A3/A4 ↔ xParoActivo = TRUE: la etapa activa de todos los SFC queda congelada y H = 0; no hay etapa SFC A3/A4 ni una
+variable que distinga A3 de A4. La reanudación hacia F1 es xParoActivo := FALSE al pulsar xStart con Stop liberado (xStart
+∧ xStop), conservando la caja y la etapa.
+A2 ↔ xResetPendiente = TRUE (solo se evalúa en FB_AUTO E41; en Manual no se usa) y F3 no tiene etapa propia: es la
+continuación del ciclo hasta E30 (Auto) o E40 (Manual) antes de que ModoMarcha vuelva a E0.
+D1 ↔ xEmergenciaActiva = TRUE (prioridad máxima, H = 0, sin ejecución de modos ni parciales; salvo yEmitter1..3, que
+Random_Emmiters puede mantener hasta 2 s sin H); A5/A6 ↔ xResetEmergenciaPendiente, pulso SFCReset de un scan y
+limpieza de xEmergenciaActiva en el scan siguiente, con homing por yDown (G_HOMING) sin comprobar todas las
+condiciones iniciales.
+La selección Auto/Manual no usa latch xModeAuto ni se restringe a A1: xAuto/xManual se evalúan directamente en
+ModoMarcha.E1; no se implementan el aviso A09 ni el aviso HMI de discrepancia. D2 no está implementado.
+Trabajo_Elevator_LZH_MMC · GRAFCETs del sistema · GEMMA · Transiciones y notas
+Página 13 / 15

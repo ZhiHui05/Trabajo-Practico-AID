@@ -1,0 +1,142 @@
+{
+  "pages": [
+    {
+      "page": 1,
+      "width_pt": 594.96,
+      "height_pt": 841.92,
+      "chars": 1789,
+      "blank": false,
+      "overflow": [],
+      "png": "D:\\Escritorio\\AID\\Trabajo_AID\\informe_grafcets\\pages\\preview\\p01.png"
+    },
+    {
+      "page": 2,
+      "width_pt": 841.92,
+      "height_pt": 594.96,
+      "chars": 7248,
+      "blank": false,
+      "overflow": [],
+      "png": "D:\\Escritorio\\AID\\Trabajo_AID\\informe_grafcets\\pages\\preview\\p02.png"
+    },
+    {
+      "page": 3,
+      "width_pt": 841.92,
+      "height_pt": 594.96,
+      "chars": 6400,
+      "blank": false,
+      "overflow": [],
+      "png": "D:\\Escritorio\\AID\\Trabajo_AID\\informe_grafcets\\pages\\preview\\p03.png"
+    },
+    {
+      "page": 4,
+      "width_pt": 841.92,
+      "height_pt": 594.96,
+      "chars": 2938,
+      "blank": false,
+      "overflow": [],
+      "png": "D:\\Escritorio\\AID\\Trabajo_AID\\informe_grafcets\\pages\\preview\\p04.png"
+    },
+    {
+      "page": 5,
+      "width_pt": 841.92,
+      "height_pt": 594.96,
+      "chars": 6673,
+      "blank": false,
+      "overflow": [],
+      "png": "D:\\Escritorio\\AID\\Trabajo_AID\\informe_grafcets\\pages\\preview\\p05.png"
+    },
+    {
+      "page": 6,
+      "width_pt": 841.92,
+      "height_pt": 594.96,
+      "chars": 2699,
+      "blank": false,
+      "overflow": [],
+      "png": "D:\\Escritorio\\AID\\Trabajo_AID\\informe_grafcets\\pages\\preview\\p06.png"
+    },
+    {
+      "page": 7,
+      "width_pt": 1191.12,
+      "height_pt": 841.92,
+      "chars": 2595,
+      "blank": false,
+      "overflow": [],
+      "png": "D:\\Escritorio\\AID\\Trabajo_AID\\informe_grafcets\\pages\\preview\\p07.png"
+    },
+    {
+      "page": 8,
+      "width_pt": 1191.12,
+      "height_pt": 841.92,
+      "chars": 2369,
+      "blank": false,
+      "overflow": [],
+      "png": "D:\\Escritorio\\AID\\Trabajo_AID\\informe_grafcets\\pages\\preview\\p08.png"
+    },
+    {
+      "page": 9,
+      "width_pt": 1191.12,
+      "height_pt": 841.92,
+      "chars": 2242,
+      "blank": false,
+      "overflow": [],
+      "png": "D:\\Escritorio\\AID\\Trabajo_AID\\informe_grafcets\\pages\\preview\\p09.png"
+    },
+    {
+      "page": 10,
+      "width_pt": 841.92,
+      "height_pt": 594.96,
+      "chars": 2130,
+      "blank": false,
+      "overflow": [],
+      "png": "D:\\Escritorio\\AID\\Trabajo_AID\\informe_grafcets\\pages\\preview\\p10.png"
+    },
+    {
+      "page": 11,
+      "width_pt": 841.92,
+      "height_pt": 594.96,
+      "chars": 3758,
+      "blank": false,
+      "overflow": [],
+      "png": "D:\\Escritorio\\AID\\Trabajo_AID\\informe_grafcets\\pages\\preview\\p11.png"
+    },
+    {
+      "page": 12,
+      "width_pt": 841.92,
+      "height_pt": 594.96,
+      "chars": 3336,
+      "blank": false,
+      "overflow": [],
+      "png": "D:\\Escritorio\\AID\\Trabajo_AID\\informe_grafcets\\pages\\preview\\p12.png"
+    },
+    {
+      "page": 13,
+      "width_pt": 841.92,
+      "height_pt": 594.96,
+      "chars": 5235,
+      "blank": false,
+      "overflow": [],
+      "png": "D:\\Escritorio\\AID\\Trabajo_AID\\informe_grafcets\\pages\\preview\\p13.png"
+    },
+    {
+      "page": 14,
+      "width_pt": 841.92,
+      "height_pt": 594.96,
+      "chars": 6411,
+      "blank": false,
+      "overflow": [],
+      "png": "D:\\Escritorio\\AID\\Trabajo_AID\\informe_grafcets\\pages\\preview\\p14.png"
+    },
+    {
+      "page": 15,
+      "width_pt": 841.92,
+      "height_pt": 594.96,
+      "chars": 6456,
+      "blank": false,
+      "overflow": [],
+      "png": "D:\\Escritorio\\AID\\Trabajo_AID\\informe_grafcets\\pages\\preview\\p15.png"
+    }
+  ],
+  "warnings": [],
+  "page_count": 15,
+  "size_kb": 508.6
+}

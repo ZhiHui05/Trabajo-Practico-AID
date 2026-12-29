@@ -1,0 +1,4 @@
+PROGRAM ModoMarcha
+VAR_INPUT
+    SFCReset : BOOL;
+END_VAR

@@ -1,0 +1,106 @@
+G R A F C E T · U N E - E N 6 0 8 4 8 : 2 0 2 2
+Trabajo_Elevator_LZH_MMC.project · Application · CODESYS V3.5 SP22 Patch 2
+G_AUTO · Funcionamiento automático
+FUNCTION_BLOCK FB_AUTO · SFC activo · 12 etapas (E30..E41) / 13 transiciones · instancia GVL.fbAuto
+E30
+N
+Inicial (CI)
+N
+Homing: yDown si (E0 ∧ ¬xAt0_Low)
+E31
+N
+yConveyor0 · xAtEntry
+E32
+N
+yLoad
+E33
+N
+yUp
+E34
+N
+yConveyor1
+N
+↓Vision1 → xCajaNok:=1
+E35
+N
+yUp
+E36
+N
+yConveyor2
+N
+↓Vision2 → xCajaNok:=1
+E37
+N
+yUp
+E38
+N
+yConveyor3
+N
+↓Vision3 → xCajaNok:=1
+E39
+N
+yDown
+E40
+N
+yLoad
+N
+ySalidaGood
+E41
+(xAuto)
+FlancoF_AtEntry.Q
+FlancoR_AtElevator.Q
+xAt1_Low
+xAt1 AND E34.t >= T#2S
+xAt2_Low
+xAt2 AND E36.t >= T#2S
+xAt3_Low
+xAt3 AND E38.t >= T#2S
+xAt0_Low
+FlancoR_AtExit.Q
+NOT xAuto OR xResetPendiente
+E30
+xAuto AND NOT xResetPendiente
+E31
+OR · decisión de fin de ciclo
+FUNCTION_BLOCK FB_AUTO
+Instancia
+GVL.fbAuto
+Invocado desde
+ST_Proyecto · ModoMarcha.E2.x ∧ ¬xParoActivo
+Tarea
+MainTask (t#20 ms, prioridad 1)
+Reinicio
+SFCReset desde ST_Proyecto (emergencia / salida de Modo Auto)
+Notas de diseño
+Recorrido fijo del lote automático: PB (caja) → P1 → P2 → P3 → PB (descarga) → decisión en E41.
+E41: si NOT xAuto OR xResetPendiente → salto a E30 (fin de lote / reset); si xAuto AND NOT xResetPendiente → salto a E31 (nueva
+caja).
+Las acciones de movimiento se inhiben con H = xHabilitacionSalidas (emergencia o paro): todas las ecuaciones de ST_Proyecto
+llevan AND H.
+El temporizador E34.t / E36.t / E38.t ≥ T#2S supervisa la llegada de la pieza en cada piso antes de pasar a la etapa siguiente.
+xCajaNok se activa con el flanco de bajada de Vision i (rtVisioni.Q) mientras E34/E36/E38 está activa, y se congela en
+xCajaNokLote con FlancoF_AtExit.Q.
+Excepción de alcance: Random_Emmiters (PROGRAM en LD, activo tras ST_Proyecto) sobrescribe yEmitter1..3 sin AND H (ver
+observación 11).
+Fases del ciclo automático
+1
+Preparación
+E30 homing (yDown si E0 ∧ ¬xAt0_Low) → E31 yConveyor0 · xAtEntry → E32 yLoad → E33 yUp.
+2
+Servicio por piso
+E34/E36/E38: yConveyori y ↓Visioni → xCajaNok:=1; espera xAti ∧ E.t ≥ T#2S. E35/E37: yUp.
+3
+Cierre y decisión
+E39 yDown → E40 yLoad + ySalidaGood → E41 sin acción; salta a E30 (fin/reset) o E31 (nueva caja).
+Decisión en E41 (divergencia OR)
+Rama A
+NOT xAuto OR xResetPendiente
+fin de lote / reset
+E30
+Rama B
+xAuto AND NOT xResetPendiente
+nueva caja en Auto continuo
+E31
+E41 no tiene acción: tras FlancoR_AtExit.Q decide el salto. Las condiciones se muestran sin el prefijo GVL.; E.t es el temporizador de la etapa.
+Trabajo_Elevator_LZH_MMC · GRAFCETs del sistema · G_AUTO · Funcionamiento automático
+Página 7 / 15

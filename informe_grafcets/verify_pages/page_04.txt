@@ -1,0 +1,100 @@
+G R A F C E T · U N E - E N 6 0 8 4 8 : 2 0 2 2
+Trabajo_Elevator_LZH_MMC.project · Application · CODESYS V3.5 SP22 Patch 2
+G0 · Supervisión y seguridad
+GRAFCET derivado de ST_Proyecto · S0..S5 · emergencia prioritaria · 2 columnas de notas (detalle en página 5)
+xStart ∧ xStop
+reanuda la misma caja (Stop liberado: xStop=1)
+S2
+N
+A3/A4 · Paro Stop
+N
+xParoActivo := TRUE → H = 0
+N
+SFC de producción congelado
+xStart ∧ (xAuto ∨ xManual) ∧ xEmergencyStop
+arranque (G_MODO E0→E1)
+TRUE (scan siguiente)
+xEmergenciaActiva := FALSE
+ModoMarcha.E0.x
+fin de caja/lote (vuelve a E0)
+S0
+N
+A1 · Reposo / CI
+N
+E0 ∧ (fbAuto.E30 ∨ fbManual.E40)
+N
+Mientras E0 está activo: xParoActivo:=0;
+xResetPendiente:=0;
+N
+xAutoIniciado:=0; xManualIniciado:=0
+S1
+N
+F1 · Producción
+N
+G_MODO en E1/E2/E3 (Auto o Manual)
+(E1 ∨ E2 ∨ E3) ∧ ¬xStop
+Stop pulsado (NC: xStop=0)
+(E2 ∨ E3) ∧ xReset
+Reset
+S3
+N
+A2 · Reset pendiente
+N
+xResetPendiente := TRUE
+N
+Termina la caja/lote y vuelve a E0
+EMERGENCIA · prioridad máxima
+¬xEmergencyStop desde cualquier estado (S0..S5) → S4
+¬xEmergencyStop
+S4
+N
+D1 · Emergencia (prioridad máx.)
+N
+xEmergenciaActiva := TRUE
+N
+xResetEmergenciaPendiente :=
+FALSE
+N
+H = 0 → salidas a cero
+xEmergencyStop
+∧ ¬xResetEmergenciaPendiente
+seta liberada
+S5
+N
+A5/A6 · Rearme (1 scan)
+N
+SFCReset := TRUE en todos los SFC
+N
+Resetea variables de estado (ver
+tabla)
+N
+Siguiente scan: xEmergenciaActiva
+:= FALSE
+Rearme S5 · variables reseteadas en ST_Proyecto:
+xParoActivo
+xResetPendiente
+xAutoIniciado
+xManualIniciado
+xCajaNOK
+xCajaNOKLote
+Num_Lotes
+HMI_OK
+HMI_1
+HMI_2
+HMI_3
+wDisplay
+Notas del GRAFCET G0 (supervisión y seguridad)
+H = xHabilitacionSalidas := xEmergencyStop AND NOT xEmergenciaActiva AND NOT xParoActivo (ST_Proyecto); las 16 salidas con
+ecuación en ST_Proyecto se AND con H. Excepción: yEmitter1..3 son sobrescritas después por Random_Emmiters (LD) sin AND con H
+(ver observación 11).
+xStop y xEmergencyStop son entradas NC: 1 = no actuado / seta liberada, 0 = pulsado / emergencia. En el código la condición de
+Stop es NOT xStop y la de emergencia NOT xEmergencyStop.
+Prioridad máxima de emergencia: el bloque IF NOT xEmergencyStop es el primero de ST_Proyecto y se ejecuta antes que modos,
+producción y salidas. Mientras xEmergenciaActiva = TRUE no se ejecutan la lógica de modos, los SFC parciales ni la visión/calidad.
+Reset: si (ModoMarcha.E2.x OR E3.x) AND xReset → xResetPendiente := TRUE. En Auto se evalúa en E41 de FB_AUTO (NOT xAuto OR
+xResetPendiente → salto a E30). En Manual xResetPendiente no se usa en FB_MANUAL: el fin de receta se decide en E43 y en E80/E81 por
+HMI_OK, Num_Lotes ≥ 5 o contadores HMI_i = 0; fbManual vuelve a E40 y ModoMarcha pasa a E0.
+D2 (fallo de proceso) y las alarmas A03/A07/A10 no tienen etapa ni estado propio en el SFC activo; no se representan como
+implementados. El proyecto no usa xState ni xStopCause.
+Trabajo_Elevator_LZH_MMC · GRAFCETs del sistema · G0 · Supervisión y seguridad
+Página 4 / 15

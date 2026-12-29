@@ -1,0 +1,186 @@
+G R A F C E T · U N E - E N 6 0 8 4 8 : 2 0 2 2
+Trabajo_Elevator_LZH_MMC.project · Application · CODESYS V3.5 SP22 Patch 2
+Normativa y simbología GRAFCET
+UNE-EN 60848:2022 · 11 símbolos + secuencia de lectura · 9 convenciones · alcance
+1
+E0
+CI
+Etapa inicial
+Doble cuadrado. Etapa activa al iniciar el
+GRAFCET (condiciones iniciales, CI); el
+GRAFCET debe tener retorno a ella.
+2
+E30
+.x
+activa
+Etapa
+Cuadrado. Estado estable del sistema; las
+acciones asociadas se ejecutan mientras la
+etapa está activa.
+3
+xStart ∧ xAuto
+Transición y receptividad
+Barra horizontal perpendicular al enlace. El
+cruce se produce cuando se cumple la
+receptividad escrita junto a la barra,
+estando activa la etapa anterior.
+4
+c1
+c2
+Divergencia OR (selectiva)
+Barra horizontal simple. Se activa una sola
+rama, la primera cuya transición
+(receptividad) se cumple; las condiciones
+deben ser excluyentes.
+5
+Convergencia OR (selectiva)
+Barra horizontal simple que une ramas
+alternativas; la etapa siguiente se activa
+cuando converge cualquiera de ellas.
+6
+no usada en SFC activos
+c1
+c2
+Divergencia AND (paralela)
+Doble barra horizontal. Activa
+simultáneamente todas las ramas. No se
+utiliza en los SFC activos de este proyecto.
+7
+no usada en SFC activos
+Convergencia AND (paralela)
+Doble barra horizontal. Une ramas
+paralelas; la etapa siguiente se activa
+cuando todas han finalizado. No se utiliza
+en los SFC activos de este proyecto.
+8
+E32
+N
+yLoad
+Acción (cualificador N)
+Caja unida a la derecha de la etapa. Con
+cualificador N (no almacenada), la acción
+se ejecuta mientras la etapa está activa;
+en este proyecto la ecuación real se
+programa en ST_Proyecto.st.
+9
+E51
+N
+yConveyor1 · ¬xAt1
+Acción condicional
+Acción con cualificador N subordinada a
+una condición, indicada como «N · cond» o
+«si cond»; solo se ejecuta si la etapa está
+activa y se cumple la condición.
+10
+c
+E31
+Salto a etapa
+Símbolo de salto (flecha/pentágono)
+etiquetado con la etapa destino; se usa
+cuando el enlace no es contiguo.
+11
+E0
+E0
+Retorno a etapa inicial
+Salto o enlace que vuelve a la etapa inicial
+(doble cuadrado), cerrando el ciclo del
+GRAFCET.
+12
+E
+si cond
+E+1
+Lectura de la secuencia
+La etapa inferior se activa y la superior se
+desactiva cuando, estando activa la
+primera, se cumple la receptividad de la
+transición.
+Convenciones de notación
+CI
+Condiciones iniciales: situación de reposo y seguridad que debe cumplirse en la etapa inicial
+para permitir el arranque.
+GVL.
+Se omite el prefijo GVL. en condiciones y ecuaciones; p. ej. xStart representa GVL.xStart.
+↑ / ↓
+Flanco de subida (R_TRIG) o de bajada (F_TRIG); p. ej. FlancoR_AtElevator.Q,
+FlancoF_AtEntry.Q. rtVisioni.Q es un F_TRIG (flanco de bajada) sobre xVisioni.
+E34.t
+Tiempo activo de la etapa E34 (temporizador de etapa de CODESYS); se emplea como E13.t,
+E15.t, E17.t, E25.t, E26.t, E34.t, E36.t, E38.t, E51.t, E61.t y E71.t.
+T#2S · T#3S · T#10S ·
+T#1S
+Temporizaciones IEC 61131-3: T#2S para la llegada de pieza (E34/E36/E38 y E51/E61/E71),
+T#1S en E13/E15/E17, T#3S en E25 (desvío NOK) y T#10S en E26 (salida OK).
+xStop / xEmergencyStop
+Entradas NC: 1 = no actuado / seta liberada; 0 = pulsado / emergencia. En el código, Stop es
+NOT xStop y la emergencia NOT xEmergencyStop.
+H
+H = xHabilitacionSalidas = xEmergencyStop AND NOT xEmergenciaActiva AND NOT
+xParoActivo (ST_Proyecto). Las 16 salidas con ecuación en ST_Proyecto se AND con H;
+excepción: Random_Emmiters (LD, ejecutado después de ST_Proyecto) sobrescribe
+yEmitter1..3 sin AND H (ver observación 11).
+E0.x
+Indicador de etapa activa de CODESYS SFC (p. ej. ModoMarcha.E0.x, fbAuto.E30.x,
+fbSalida.E25.x).
+∧ ∨ ¬
+Notación lógica de las receptividades (AND, OR, NOT); en las condiciones literales del XML se
+conserva la sintaxis CODESYS.
+Cómo leer los diagramas
+Alcance, fuentes de verdad y criterios de representación
+Norma de referencia
+UNE-EN 60848:2022 — GRAFCET specification language for sequential function charts. Se emplean sus símbolos para etapas (inicial y
+normal), transiciones y receptividades, divergencias/convergencias OR y AND, acciones con cualificador N, acciones condicionales simples y
+saltos a etapa. Las divergencias/convergencias AND se incluyen en la leyenda como referencia, pero no se usan en los SFC activos del
+proyecto.
+Etapas y enlaces en negro/gris oscuro; saltos y retornos en azul petróleo; la emergencia (G0) se destaca en rojo.
+Cada receptividad se escribe junto a su barra de transición; las acciones se resumen en cajas N a la derecha de la
+etapa.
+Las condiciones se muestran sin el prefijo GVL.; el sufijo .x indica etapa activa.
+Fuentes de verdad: proyecto CODESYS
+Trabajo_Elevator_LZH_MMC.project (aplicación Application), XML
+exportados en codesys_export/ (normalizados en
+informe_grafcets/raw_sfc.json y grafects.json), ST_Proyecto.st y el
+enunciado (Enunciado_Ascensor.md, §4-§9). No se han inventado
+etapas, transiciones ni condiciones.
+Se dibujan los 8 SFC activos: ModoMarcha, FB_AUTO, FB_MANUAL,
+FB_FLOOR_0, FB_FLOOR_1, FB_FLOOR_2, FB_FLOOR_3 y FB_SALIDA.
+Todos se ejecutan desde MainTask (t#20 ms), bien directamente
+(ModoMarcha) bien a través de ST_Proyecto (fbAuto, fbManual,
+fbFloor0..3 y fbSalida).
+Las copias legacy PLC_AUTO, PLC_MANUAL, FLOOR_0..3 y SALIDA
+existen en el proyecto pero no las invoca ninguna tarea; no se
+dibujan y quedan fuera del alcance del informe.
+G0 (supervisión y seguridad) y G_HOMING (búsqueda de planta
+baja) no son SFC nativos: son GRAFCET derivados de la lógica y de
+las ecuaciones de ST_Proyecto.st; se representan para hacer
+explícita la supervisión.
+Las acciones se programan en ST_Proyecto.st (POU ST), que
+combina las etapas activas .x con H; las cajas de los diagramas
+resumen la acción y la ecuación literal figura en la tabla de
+acciones. Excepción de alcance: Random_Emmiters (PROGRAM en
+LD, activo en MainTask y ejecutado después de ST_Proyecto)
+sobrescribe yEmitter1..3 sin AND con H (ver observación 11).
+El modelo GEMMA (Enunciado_Ascensor.md §8) es la referencia; la
+implementación activa no usa xState ni xStopCause, sino las
+etapas de ModoMarcha (E0..E3) y los flags xParoActivo,
+xResetPendiente, xEmergenciaActiva y
+xResetEmergenciaPendiente. El estado de implementación se
+detalla en la sección GEMMA.
+No se modifica el proyecto CODESYS ni grafects.json; las
+limitaciones detectadas respecto al enunciado se documentan de
+forma explícita en las notas y en la sección de verificación.
+Excepción Random_Emmiters (limitación respecto al §9):
+Random_Emmiters (PROGRAM en LD, activo en MainTask y
+ejecutado después de ST_Proyecto) escribe GVL.yEmitter1/2/3
+mediante bobinas desde FB_SeleccionAleatoria1..3.OUT (pulso TP
+de T#2S disparado por fbFloor1.E13.x, fbFloor2.E15.x y
+fbFloor3.E17.x) y GVL.wEmitter1Part..3Part; esas escrituras
+sobrescriben las ecuaciones de ST_Proyecto y no llevan AND con H
+(pueden permanecer activas hasta 2 s tras Stop/emergencia).
+Parciales §9 sin SFC independiente: G_Elevador, G_Caja y
+G_Rechazo no existen como SFC propios; yUp/yDown/yLoad se
+activan desde etapas de FB_AUTO/FB_MANUAL (ecuaciones de
+ST_Proyecto), el pusher en FB_SALIDA E24-E25 y G_HOMING es
+derivado de la ecuación de yDown. Los GRAFCET dibujados reflejan
+todos los SFC activos existentes.
+Trabajo_Elevator_LZH_MMC · GRAFCETs del sistema · Normativa y simbología
+Página 2 / 15

@@ -1,0 +1,74 @@
+G R A F C E T · U N E - E N 6 0 8 4 8 : 2 0 2 2
+Trabajo_Elevator_LZH_MMC.project · Application · CODESYS V3.5 SP22 Patch 2
+G_SALIDA · Clasificación y salida GOOD / Defectuoso
+FB_SALIDA · SFC activo · E22..E26 · 5 etapas / 6 transiciones · instancia GVL.fbSalida
+E22
+N
+Inicial (CI)
+FlancoF_AtExit.Q
+flanco de bajada de AtExit
+E23
+N
+ySalidaGood
+NOK · Caja NOK (tapa de metal)
+OK · Caja OK
+xCajaNOKLote
+NOT xCajaNOKLote
+E24
+N
+ySalidaGood
+FlancoR_Pusher.Q
+E25
+N
+ySalidaDefective
+N
+yPusher
+N
+yRemoverDefective
+N
+↓E25 → xCajaNok:=0
+xPusherFrontLimit AND E25.t >= T#3S
+E22
+E26
+N
+ySalidaGood
+N
+yRemoverGood
+E26.t >= T#10S
+E22
+Notas de G_SALIDA
+E22 → E23 con FlancoF_AtExit.Q (flanco de bajada de AtExit).
+La rama se elige con xCajaNOKLote, congelado en ST_Proyecto
+con FlancoF_AtExit.Q a partir de xCajaNok.
+Rama NOK: E24 (ySalidaGood) → ↑Sensor_Pusher
+(FlancoR_Pusher.Q) → E25 (yPusher, yRemoverDefective,
+ySalidaDefective) → Front Limit y E25.t≥3 s → salto E22. Al salir
+de E25 (flanco de bajada) se limpia xCajaNok.
+Rama OK: E26 (ySalidaGood, yRemoverGood) → E26.t≥10 s
+→ salto E22. No hay sensor de salida: se supervisa con
+temporizador (enunciado §4.4).
+FB_SALIDA se llama en ST_Proyecto solo si
+¬xEmergenciaActiva y ¬xParoActivo; sus salidas llevan AND H.
+Decisión y temporización
+NOK
+xCajaNOKLote = 1
+Pusher: Front Limit ∧ E25.t ≥ T#3S
+OK
+NOT xCajaNOKLote
+E26.t ≥ T#10S (sin sensor de salida)
+Invocación
+ST_Proyecto llama a fbSalida() si ¬xEmergenciaActiva
+∧ ¬xParoActivo; las salidas de FB_SALIDA llevan AND H en
+ST_Proyecto.
+Recuento y fuente
+SFC activo FB_SALIDA (GVL.fbSalida): 5 etapas (E22..E26) y 6 transiciones.
+Fuente: FB_SALIDA.xml y ST_Proyecto.st. Se invoca en cada scan si
+¬xEmergenciaActiva ∧ ¬xParoActivo.
+Clasificación GOOD / NOK
+La rama se elige en E23 con xCajaNOKLote, congelado en ST_Proyecto con
+FlancoF_AtExit.Q a partir de xCajaNok (visión en E34/E36/E38 o E51/E61/E71).
+Salidas asociadas (AND H)
+ySalidaGood (E23, E24, E26, E40 Auto) · ySalidaDefective, yPusher,
+yRemoverDefective (E25) · yRemoverGood (E26).
+Trabajo_Elevator_LZH_MMC · GRAFCETs del sistema · G_SALIDA · Clasificación y salida
+Página 10 / 15

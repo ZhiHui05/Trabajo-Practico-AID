@@ -1,0 +1,280 @@
+{
+ "checks": [
+  {
+   "id": "pdf_pages_sizes",
+   "ok": true,
+   "detail": "pages=15; sizes=[(595.0, 841.9), (841.9, 595.0), (841.9, 595.0), (841.9, 595.0), (841.9, 595.0), (841.9, 595.0), (1191.1, 841.9), (1191.1, 841.9), (1191.1, 841.9), (841.9, 595.0), (841.9, 595.0), (841.9, 595.0), (841.9, 595.0), (841.9, 595.0), (841.9, 595.0)]"
+  },
+  {
+   "id": "pdf_numbering",
+   "ok": true,
+   "detail": "missing numbering on pages: []"
+  },
+  {
+   "id": "pdf_no_blank",
+   "ok": true,
+   "detail": "pages with <500 chars: []"
+  },
+  {
+   "id": "pdf_text_in_bounds",
+   "ok": true,
+   "detail": "out-of-page blocks: []"
+  },
+  {
+   "id": "pdf_no_text_overlap",
+   "ok": true,
+   "detail": "span-level overlaps(0): []"
+  },
+  {
+   "id": "raw_json_matches_xml",
+   "ok": true,
+   "detail": "raw_sfc.json == independent XML parse: {\"ModoMarcha\": {\"ok\": true, \"counts\": {\"steps\": 4, \"transitions\": 5, \"divergences\": 1, \"convergences\": 1, \"jumps\": 2}}, \"FB_AUTO\": {\"ok\": true, \"counts\": {\"steps\": 12, \"transitions\": 13, \"divergences\": 1, \"convergences\": 1, \"jumps\": 2}}, \"FB_MANUAL\": {\"ok\": true, \"counts\": {\"steps\": 15, \"transitions\": 21, \"divergences\": 4, \"convergences\": 4, \"jumps\": 7}}, \"FB_FLOOR_0\": {\"ok\": true, \"counts\": {\"steps\": 3, \"transitions\": 4, \"divergences\": 1, \"convergences\": 1, \"jumps\": 2}}, \"FB_FLOOR_1\": {\"ok\": true, \"counts\": {\"steps\": 3, \"transitions\": 4, \"divergences\": 1, \"convergences\": 1, \"jumps\": 2}}, \"FB_FLOOR_2\": {\"ok\": true, \"counts\": {\"steps\": 3, \"transitions\": 4, \"divergences\": 1, \"convergences\": 1, \"jumps\": 2}}, \"FB_FLOOR_3\": {\"ok\": true, \"counts\": {\"steps\": 3, \"transitions\": 4, \"divergences\": 1, \"convergences\": 1, \"jumps\": 2}}, \"FB_SALIDA\": {\"ok\": true, \"counts\": {\"steps\": 5, \"transitions\": 6, \"divergences\": 1, \"convergences\": 1, \"jumps\": 2}}}"
+  },
+  {
+   "id": "grafects_topology_vs_xml",
+   "ok": true,
+   "detail": "grafects.json edges vs XML exits: OK"
+  },
+  {
+   "id": "grafects_counts_vs_xml",
+   "ok": true,
+   "detail": "counts grafects vs XML: OK"
+  },
+  {
+   "id": "pdf_steps_present",
+   "ok": true,
+   "detail": "missing step ids: []"
+  },
+  {
+   "id": "pdf_conditions_present",
+   "ok": true,
+   "detail": "missing receptivities: []"
+  },
+  {
+   "id": "pdf_actions_present",
+   "ok": true,
+   "detail": "missing functional actions: []; descriptive-only labels not drawn: [('ModoMarcha', 6, 'E1', 'Etapa de tránsito (sin acción)')]"
+  },
+  {
+   "id": "pdf_g0_elements",
+   "ok": true,
+   "detail": "G0 missing on pp.4-5: []"
+  },
+  {
+   "id": "g0_reset_vars",
+   "ok": true,
+   "detail": "reset_vars missing in ST: []; missing in PDF pp4-5: []"
+  },
+  {
+   "id": "action_table_17_eqs",
+   "ok": true,
+   "detail": "17 equations vs ST_Proyecto: missing/mismatch: []"
+  },
+  {
+   "id": "action_table_rows_present",
+   "ok": true,
+   "detail": "variables missing on p11: []"
+  },
+  {
+   "id": "gemma_scope_claims",
+   "ok": true,
+   "detail": "GEMMA scope claims missing: []"
+  },
+  {
+   "id": "legend_and",
+   "ok": true,
+   "detail": "legend has Divergencia AND / Convergencia AND"
+  },
+  {
+   "id": "p15_verifier_section_signed",
+   "ok": true,
+   "detail": "signed verifier section on p15 (not reserved): {'heading': True, 'verdict_banner': True, 'not_reserved': True, 'correspondencia': True, 'receptividades': True, 'legibilidad': True, 'compilacion': True, 'alcance': True, 'five_of_five': True, 'resultado': True, 'fecha': True, 'agente': True, 'footer_verifier': True, 'marks_5': True}"
+  },
+  {
+   "id": "N1_p9_grammar",
+   "ok": true,
+   "detail": "p9 note uses 'yEmitter1..3 son sobrescritas ... pueden permanecer activas'"
+  },
+  {
+   "id": "N2_p14_reference",
+   "ok": true,
+   "detail": "p14 checklist no longer references '(F1)'; uses '(observación 11)'"
+  },
+  {
+   "id": "p14_verifier_info",
+   "ok": true,
+   "detail": "p14 verifier box states verification done with APTO CON OBSERVACIONES"
+  },
+  {
+   "id": "random_emmiters_scope_finding",
+   "ok": true,
+   "detail": "Random_Emmiters coils=['GVL.yEmitter1', 'GVL.yEmitter2', 'GVL.yEmitter3']; MainTask order ST_Proyecto->Random_Emmiters=True; PDF claim 'all physical outputs AND H'=False; PDF caveat about Random_Emmiters writing emitters=True -> F1 (MAYOR)"
+  },
+  {
+   "id": "F4_no_internal_keys",
+   "ok": true,
+   "detail": "visible content.* keys other than filename content.json: []"
+  },
+  {
+   "id": "F2_g0_stop_transition",
+   "ok": true,
+   "detail": "p4 S2->S1 receptivity has xStart AND xStop and p5 explains IF/ELSIF precedence"
+  },
+  {
+   "id": "F5_literal_xauto",
+   "ok": true,
+   "detail": "p7 and cover show literal (xAuto)"
+  },
+  {
+   "id": "F6_e22_inicial",
+   "ok": true,
+   "detail": "p10 E22 has N box 'Inicial (CI)'"
+  },
+  {
+   "id": "F7_h_alias",
+   "ok": true,
+   "detail": "p11 defines H = xHabilitacionSalidas explicitly"
+  },
+  {
+   "id": "F8_partials_scope",
+   "ok": true,
+   "detail": "partials G_Elevador/G_Caja/G_Rechazo documented on pp.3 and 15"
+  },
+  {
+   "id": "F9_fbauto_reset_box",
+   "ok": true,
+   "detail": "p7 box reads 'emergencia / salida de Modo Auto'"
+  },
+  {
+   "id": "F11_e0_wording",
+   "ok": true,
+   "detail": "pp.4-5 say 'Mientras E0 está activo' / 'Mientras ModoMarcha.E0 está activo'"
+  },
+  {
+   "id": "F1_scope_disclosures",
+   "ok": true,
+   "detail": "pages with Random_Emmiters / yEmitter1..3 caveat: [2, 3, 4, 5, 7, 9, 11, 14, 15]"
+  }
+ ],
+ "details": {
+  "overlaps": [],
+  "xml_counts": {
+   "ModoMarcha": {
+    "steps": 4,
+    "transitions": 5,
+    "divergences": 1,
+    "convergences": 1,
+    "jumps": 2
+   },
+   "FB_AUTO": {
+    "steps": 12,
+    "transitions": 13,
+    "divergences": 1,
+    "convergences": 1,
+    "jumps": 2
+   },
+   "FB_MANUAL": {
+    "steps": 15,
+    "transitions": 21,
+    "divergences": 4,
+    "convergences": 4,
+    "jumps": 7
+   },
+   "FB_FLOOR_0": {
+    "steps": 3,
+    "transitions": 4,
+    "divergences": 1,
+    "convergences": 1,
+    "jumps": 2
+   },
+   "FB_FLOOR_1": {
+    "steps": 3,
+    "transitions": 4,
+    "divergences": 1,
+    "convergences": 1,
+    "jumps": 2
+   },
+   "FB_FLOOR_2": {
+    "steps": 3,
+    "transitions": 4,
+    "divergences": 1,
+    "convergences": 1,
+    "jumps": 2
+   },
+   "FB_FLOOR_3": {
+    "steps": 3,
+    "transitions": 4,
+    "divergences": 1,
+    "convergences": 1,
+    "jumps": 2
+   },
+   "FB_SALIDA": {
+    "steps": 5,
+    "transitions": 6,
+    "divergences": 1,
+    "convergences": 1,
+    "jumps": 2
+   }
+  },
+  "missing_actions": [
+   [
+    "ModoMarcha",
+    6,
+    "E1",
+    "Etapa de tránsito (sin acción)"
+   ]
+  ],
+  "gvl_occurrences_pages_4_10": {
+   "7": [
+    "transiciones · instancia GVL.fbAuto",
+    "GVL.fbAuto",
+    " muestran sin el prefijo GVL.; E.t es el temporizador "
+   ],
+   "8": [
+    "OR desde E43 · instancia GVL.fbManual"
+   ],
+   "9": [
+    "es cada uno · instancias GVL.fbFloor0..3",
+    "FB_FLOOR_0 · instancia GVL.fbFloor0",
+    "FB_FLOOR_1 · instancia GVL.fbFloor1",
+    "FB_FLOOR_2 · instancia GVL.fbFloor2",
+    "FB_FLOOR_3 · instancia GVL.fbFloor3"
+   ],
+   "10": [
+    "transiciones · instancia GVL.fbSalida",
+    "SFC activo FB_SALIDA (GVL.fbSalida): 5 etapas (E22."
+   ]
+  },
+  "st_assign_count": {
+   "xHabilitacionSalidas": 72,
+   "ySalidaGood": 113,
+   "ySalidaDefective": 47,
+   "yPusher": 47,
+   "yRemoverDefective": 47,
+   "yRemoverGood": 47,
+   "yLoad": 89,
+   "yUp": 153,
+   "yDown": 197,
+   "yConveyor0": 131,
+   "yConveyor1": 125,
+   "yConveyor2": 125,
+   "yConveyor3": 125,
+   "yEmitter0": 47,
+   "yEmitter1": 62,
+   "yEmitter2": 62,
+   "yEmitter3": 62
+  }
+ },
+ "facts": {
+  "compile": "0 error(s), 3 warning(s) C195 in Random_Emmiters (Networks 1-3, GVL.wEmitter1Part..3Part) - verified live",
+  "no_xState": true,
+  "no_xStopCause": true,
+  "no_xModeAuto": true,
+  "no_A03_A07_A10": true,
+  "ySlow_yUnload_only_PRG_Test_IO": true,
+  "xAt0_High_only_GVL": true,
+  "xPusherBackLimit_only_GVL_and_PRG_Test_IO": true,
+  "xFIORunning_only_GVL_and_PRG_Test_IO": true,
+  "wDisplay_only_zero_in_ST_emergency": true
+ }
+}

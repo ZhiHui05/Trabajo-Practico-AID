@@ -1,0 +1,102 @@
+G R A F C E T · U N E - E N 6 0 8 4 8 : 2 0 2 2
+Trabajo_Elevator_LZH_MMC.project · Application · CODESYS V3.5 SP22 Patch 2
+Tabla de acciones · ST_Proyecto
+17 filas · ecuación literal en ST (monoespaciada con ajuste) · etapas que la activan · columna H = xHabilitacionSalidas
+17 ecuaciones literales de ST_Proyecto.st, sin prefijo GVL. · H = xHabilitacionSalidas; la columna H indica si la salida lleva AND
+xHabilitacionSalidas · excepción de alcance: yEmitter1..3 (obs. 11)
+H = xHabilitacionSalidas = xEmergencyStop ∧ ¬xEmergenciaActiva ∧ ¬xParoActivo
+Variable (salida)
+Ecuación literal en ST_Proyecto (sin GVL.)
+Etapas que la activan
+H
+xHabilitacionSalidas
+(H)
+xEmergencyStop AND NOT xEmergenciaActiva AND NOT xParoActivo
+habilitación global de todas las salidas
+= H
+ySalidaGood
+H AND (fbSalida.E23.x OR fbSalida.E24.x OR fbSalida.E26.x OR fbAuto.E40.x)
+E23, E24, E26, E40 (Auto)
+✓
+ySalidaDefective
+H AND fbSalida.E25.x
+E25
+✓
+yPusher
+H AND fbSalida.E25.x
+E25
+✓
+yRemoverDefective
+H AND fbSalida.E25.x
+E25
+✓
+yRemoverGood
+H AND fbSalida.E26.x
+E26
+✓
+yLoad
+H AND (fbAuto.E32.x OR fbAuto.E40.x OR fbManual.E81.x)
+E32, E40, E81
+✓
+yUp
+H AND (fbAuto.E33.x OR fbAuto.E35.x OR fbAuto.E37.x OR fbManual.E50.x OR fbManual.E60.x
+OR fbManual.E70.x)
+E33, E35, E37, E50, E60, E70
+✓
+yDown
+H AND (fbAuto.E39.x OR fbManual.E80.x OR (ModoMarcha.E0.x AND fbAuto.E30.x AND NOT xAt0_Low)
+OR (ModoMarcha.E0.x AND fbManual.E40.x AND NOT xAt0_Low))
+E39, E80, E30/E40 con E0 (homing)
+✓
+yConveyor0
+H AND (fbFloor0.E11.x OR (xAtEntry AND fbAuto.E31.x) OR (xAtEntry AND fbManual.E41.x))
+E11, E31, E41 (cond. xAtEntry)
+✓
+yConveyor1
+H AND (fbAuto.E34.x OR (fbFloor1.E13.x AND xAt1) OR (fbManual.E51.x AND NOT xAt1))
+E34, E13, E51
+✓
+yConveyor2
+H AND (fbAuto.E36.x OR (fbFloor2.E15.x AND xAt2) OR (fbManual.E61.x AND NOT xAt2))
+E36, E15, E61
+✓
+yConveyor3
+H AND (fbAuto.E38.x OR (fbFloor3.E17.x AND xAt3) OR (fbManual.E71.x AND NOT xAt3))
+E38, E17, E71
+✓
+yEmitter0
+H AND fbFloor0.E11.x
+E11
+✓
+yEmitter1
+H AND (fbFloor1.E13.x AND xAt1)
+E13
+✓
+yEmitter2
+H AND (fbFloor2.E15.x AND xAt2)
+E15
+✓
+yEmitter3
+H AND (fbFloor3.E17.x AND xAt3)
+E17
+✓
+Notas de la tabla de acciones
+La tabla de acciones tiene 17 filas: xHabilitacionSalidas (H) y las 16 salidas físicas con ecuación en ST_Proyecto.st
+(ySalidaGood, ySalidaDefective, yPusher, yRemoverDefective, yRemoverGood, yLoad, yUp, yDown, yConveyor0..3 y
+yEmitter0..3).
+Las 16 salidas con ecuación en ST_Proyecto.st llevan AND H, con H = xHabilitacionSalidas = xEmergencyStop AND NOT
+xEmergenciaActiva AND NOT xParoActivo; excepción: a nivel de proyecto, Random_Emmiters (LD, ejecutado después de
+ST_Proyecto) sobrescribe yEmitter1..3 sin AND H (ver observación 11). Las ecuaciones de la tabla se muestran literales de
+ST_Proyecto.st, sin el prefijo GVL.
+xCajaNok se activa con rtVisioni.Q (F_TRIG, flanco de bajada de xVisioni) durante E34/E36/E38 (Auto) o E51/E61/E71
+(Manual), y se congela en xCajaNokLote con FlancoF_AtExit.Q (flanco de bajada de xAtExit).
+xCajaNok se limpia con el flanco de bajada de E25 (FlancoF_E25.Q sobre fbSalida.E25.x). CODESYS no distingue
+mayúsculas/minúsculas: xCajaNok y xCajaNOK son la misma variable.
+yDown incluye el homing: (ModoMarcha.E0.x AND fbAuto.E30.x AND NOT xAt0_Low) OR (ModoMarcha.E0.x AND fbManual.E40.x
+AND NOT xAt0_Low). yEmitter1..3 requieren además xAti = 1; yConveyor0 en E31/E41 requiere xAtEntry; yConveyor1..3 en
+Manual requieren NOT xAti.
+yUp e yDown son ecuaciones independientes en ST_Proyecto, sin enclavamiento mutuo explícito; las etapas de
+FB_AUTO/FB_MANUAL no los activan a la vez. ySlow e yUnload no se asignan en ST_Proyecto activo; solo se asignan en
+PRG_Test_IO, que no llama ninguna tarea.
+Trabajo_Elevator_LZH_MMC · GRAFCETs del sistema · Tabla de acciones (ST_Proyecto)
+Página 11 / 15
