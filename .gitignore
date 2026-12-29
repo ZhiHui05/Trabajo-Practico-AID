@@ -9,7 +9,7 @@
 *.compiled
 *.~u
 *.opt
-
+informe_grafcets/**
 # Copias de seguridad y cachés del proyecto CODESYS
 *.bak
 _BootProject/
